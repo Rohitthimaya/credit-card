@@ -1,0 +1,58 @@
+paths:
+  raw_data: data/raw/creditcard.csv
+  cache_dir: data/processed
+  artifacts_dir: artifacts
+  plots_dir: artifacts/plots
+
+split:
+  test_size: 0.2
+  random_state: 42
+  stratify: true
+  val_size: 0.2
+
+preprocessing:
+  log_amount: true
+  scale_amount: true
+  scaler: robust
+  smote:
+    enabled: true
+    k_neighbors: 5
+    sampling_strategy: 0.25
+  tomek_links: true
+  outlier_z_thresh: 3.5
+
+models:
+  random_forest:
+    n_estimators: 600
+    max_depth: 20
+    min_samples_leaf: 2
+    class_weight: balanced
+  extra_trees:
+    n_estimators: 800
+    max_depth: 25
+    min_samples_leaf: 1
+    class_weight: balanced
+  xgboost:
+    n_estimators: 400
+    learning_rate: 0.08
+    max_depth: 6
+    subsample: 0.8
+    colsample_bytree: 0.8
+    scale_pos_weight: auto
+  mlp:
+    hidden_layer_sizes: [128, 64, 32]
+    activation: relu
+    alpha: 0.0005
+    learning_rate_init: 0.0005
+    max_iter: 50
+    early_stopping: true
+
+training:
+  n_jobs: -1
+  cv_folds: 5
+  scoring: roc_auc
+  metric_threshold: 0.5
+
+explainability:
+  shap_samples: 2000
+  max_display: 15
